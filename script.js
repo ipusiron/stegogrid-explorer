@@ -325,7 +325,7 @@ function renderStatus() {
 
 function toggleLanguage() {
   currentLang = currentLang === 'ja' ? 'en' : 'ja';
-  localStorage.setItem('stegogrid-lang', currentLang);
+  try { localStorage.setItem('stegogrid-lang', currentLang); } catch { /* 保存できなくても切り替える */ }
   applyTranslations();
 }
 
@@ -338,6 +338,7 @@ function openHelpModal() {
   elements.helpModal.classList.remove('hidden');
   elements.helpModal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
+  elements.helpContent.scrollTop = 0;
   elements.btnModalClose.focus();
 }
 
@@ -636,7 +637,7 @@ elements.tabExperiment.addEventListener('click', () => setActiveToolTab('experim
 [elements.tabExplorer, elements.tabExperiment].forEach((tab) => tab.addEventListener('keydown', (event) => {
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
   event.preventDefault();
-  const experiment = event.key === 'ArrowRight' || event.key === 'End';
+  const experiment = event.key === 'End' || (event.key !== 'Home' && tab === elements.tabExplorer);
   setActiveToolTab(experiment ? 'experiment' : 'explorer', true);
 }));
 [elements.resultFilterWord, elements.resultFilterMinLength].forEach((element) => element.addEventListener('input', renderFilteredView));
@@ -656,7 +657,8 @@ document.addEventListener('keydown', (event) => {
 });
 
 (function init() {
-  const saved = localStorage.getItem('stegogrid-lang');
+  let saved;
+  try { saved = localStorage.getItem('stegogrid-lang'); } catch { /* 既定値で開始 */ }
   if (saved === 'ja' || saved === 'en') currentLang = saved;
   applyTranslations();
   setActiveToolTab('explorer');
