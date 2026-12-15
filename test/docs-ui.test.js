@@ -71,3 +71,8 @@ test('Japanese and English documentation state limits and limitations', () => {
   assert.ok(fs.existsSync(path.join(root, 'assets', 'screenshot2.png')));
   assert.ok(fs.existsSync(path.join(root, 'assets', 'en', 'screenshot2.png')));
 });
+
+test('help can be scrolled from the keyboard and reopened at the beginning', () => {
+  assert.match(html, /id="help-content"[^>]*tabindex="0"[^>]*aria-labelledby="help-title"/);
+  assert.match(script, /elements\.helpContent\.scrollTop = 0/);
+});

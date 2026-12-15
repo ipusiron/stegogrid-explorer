@@ -935,7 +935,13 @@ a:focus-visible {
   background-color: #edf2f7;
 }
 
+.modal-body:focus-visible {
+  outline: 3px solid #2b6cb0;
+  outline-offset: -3px;
+}
+
 .modal-body {
+  overscroll-behavior: contain;
   padding: 1rem;
   overflow-y: auto;
   font-size: 0.875rem;
